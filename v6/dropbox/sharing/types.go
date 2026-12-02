@@ -2942,6 +2942,7 @@ const (
 	PermissionDeniedReasonFolderIsInsideSharedFolder = "folder_is_inside_shared_folder"
 	PermissionDeniedReasonRestrictedByParentFolder   = "restricted_by_parent_folder"
 	PermissionDeniedReasonInsufficientPlan           = "insufficient_plan"
+	PermissionDeniedReasonFolderContainsSharedFolder = "folder_contains_shared_folder"
 	PermissionDeniedReasonOther                      = "other"
 )
 
@@ -4476,11 +4477,13 @@ type UnshareFolderError struct {
 
 // Valid tag values for UnshareFolderError
 const (
-	UnshareFolderErrorAccessError  = "access_error"
-	UnshareFolderErrorTeamFolder   = "team_folder"
-	UnshareFolderErrorNoPermission = "no_permission"
-	UnshareFolderErrorTooManyFiles = "too_many_files"
-	UnshareFolderErrorOther        = "other"
+	UnshareFolderErrorAccessError                = "access_error"
+	UnshareFolderErrorTeamFolder                 = "team_folder"
+	UnshareFolderErrorNoPermission               = "no_permission"
+	UnshareFolderErrorTooManyFiles               = "too_many_files"
+	UnshareFolderErrorFolderIsInsideSharedFolder = "folder_is_inside_shared_folder"
+	UnshareFolderErrorFolderContainsSharedFolder = "folder_contains_shared_folder"
+	UnshareFolderErrorOther                      = "other"
 )
 
 // UnmarshalJSON deserializes into a UnshareFolderError instance
