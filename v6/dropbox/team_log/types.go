@@ -6557,6 +6557,8 @@ type EventDetails struct {
 	SsoRemoveLoginUrlDetails *SsoRemoveLoginUrlDetails `json:"sso_remove_login_url_details,omitempty"`
 	// SsoRemoveLogoutUrlDetails : has no documentation (yet)
 	SsoRemoveLogoutUrlDetails *SsoRemoveLogoutUrlDetails `json:"sso_remove_logout_url_details,omitempty"`
+	// RetrieveFrozenFileDetails : has no documentation (yet)
+	RetrieveFrozenFileDetails *RetrieveFrozenFileDetails `json:"retrieve_frozen_file_details,omitempty"`
 	// TeamFolderChangeStatusDetails : has no documentation (yet)
 	TeamFolderChangeStatusDetails *TeamFolderChangeStatusDetails `json:"team_folder_change_status_details,omitempty"`
 	// TeamFolderCreateDetails : has no documentation (yet)
@@ -7402,6 +7404,7 @@ const (
 	EventDetailsSsoRemoveCertDetails                                     = "sso_remove_cert_details"
 	EventDetailsSsoRemoveLoginUrlDetails                                 = "sso_remove_login_url_details"
 	EventDetailsSsoRemoveLogoutUrlDetails                                = "sso_remove_logout_url_details"
+	EventDetailsRetrieveFrozenFileDetails                                = "retrieve_frozen_file_details"
 	EventDetailsTeamFolderChangeStatusDetails                            = "team_folder_change_status_details"
 	EventDetailsTeamFolderCreateDetails                                  = "team_folder_create_details"
 	EventDetailsTeamFolderDowngradeDetails                               = "team_folder_downgrade_details"
@@ -9949,6 +9952,11 @@ func (u *EventDetails) UnmarshalJSON(body []byte) error {
 			return err
 		}
 
+	case "retrieve_frozen_file_details":
+		if err = json.Unmarshal(body, &u.RetrieveFrozenFileDetails); err != nil {
+			return err
+		}
+
 	case "team_folder_change_status_details":
 		if err = json.Unmarshal(body, &u.TeamFolderChangeStatusDetails); err != nil {
 			return err
@@ -11964,6 +11972,8 @@ type EventType struct {
 	SsoRemoveLoginUrl *SsoRemoveLoginUrlType `json:"sso_remove_login_url,omitempty"`
 	// SsoRemoveLogoutUrl : (sso) Removed sign-out URL for SSO
 	SsoRemoveLogoutUrl *SsoRemoveLogoutUrlType `json:"sso_remove_logout_url,omitempty"`
+	// RetrieveFrozenFile : (team_folders) Retrieved file from frozen folder
+	RetrieveFrozenFile *RetrieveFrozenFileType `json:"retrieve_frozen_file,omitempty"`
 	// TeamFolderChangeStatus : (team_folders) Changed archival status of team
 	// folder
 	TeamFolderChangeStatus *TeamFolderChangeStatusType `json:"team_folder_change_status,omitempty"`
@@ -12942,6 +12952,7 @@ const (
 	EventTypeSsoRemoveCert                                     = "sso_remove_cert"
 	EventTypeSsoRemoveLoginUrl                                 = "sso_remove_login_url"
 	EventTypeSsoRemoveLogoutUrl                                = "sso_remove_logout_url"
+	EventTypeRetrieveFrozenFile                                = "retrieve_frozen_file"
 	EventTypeTeamFolderChangeStatus                            = "team_folder_change_status"
 	EventTypeTeamFolderCreate                                  = "team_folder_create"
 	EventTypeTeamFolderDowngrade                               = "team_folder_downgrade"
@@ -15488,6 +15499,11 @@ func (u *EventType) UnmarshalJSON(body []byte) error {
 			return err
 		}
 
+	case "retrieve_frozen_file":
+		if err = json.Unmarshal(body, &u.RetrieveFrozenFile); err != nil {
+			return err
+		}
+
 	case "team_folder_change_status":
 		if err = json.Unmarshal(body, &u.TeamFolderChangeStatus); err != nil {
 			return err
@@ -16826,6 +16842,7 @@ const (
 	EventTypeArgSsoRemoveCert                                     = "sso_remove_cert"
 	EventTypeArgSsoRemoveLoginUrl                                 = "sso_remove_login_url"
 	EventTypeArgSsoRemoveLogoutUrl                                = "sso_remove_logout_url"
+	EventTypeArgRetrieveFrozenFile                                = "retrieve_frozen_file"
 	EventTypeArgTeamFolderChangeStatus                            = "team_folder_change_status"
 	EventTypeArgTeamFolderCreate                                  = "team_folder_create"
 	EventTypeArgTeamFolderDowngrade                               = "team_folder_downgrade"
@@ -26288,6 +26305,38 @@ type ResellerSupportSessionStartType struct {
 // NewResellerSupportSessionStartType returns a new ResellerSupportSessionStartType instance
 func NewResellerSupportSessionStartType(Description string) *ResellerSupportSessionStartType {
 	s := new(ResellerSupportSessionStartType)
+	s.Description = Description
+	return s
+}
+
+// RetrieveFrozenFileDetails : Retrieved file from frozen folder.
+type RetrieveFrozenFileDetails struct {
+	// SrcAssetIndex : Source asset position in the Assets list.
+	SrcAssetIndex uint64 `json:"src_asset_index"`
+	// DestAssetIndex : Destination asset position in the Assets list.
+	DestAssetIndex uint64 `json:"dest_asset_index"`
+	// ParentAssetIndex : Parent asset position in the Assets list.
+	ParentAssetIndex uint64 `json:"parent_asset_index"`
+}
+
+// NewRetrieveFrozenFileDetails returns a new RetrieveFrozenFileDetails instance
+func NewRetrieveFrozenFileDetails(SrcAssetIndex uint64, DestAssetIndex uint64, ParentAssetIndex uint64) *RetrieveFrozenFileDetails {
+	s := new(RetrieveFrozenFileDetails)
+	s.SrcAssetIndex = SrcAssetIndex
+	s.DestAssetIndex = DestAssetIndex
+	s.ParentAssetIndex = ParentAssetIndex
+	return s
+}
+
+// RetrieveFrozenFileType : has no documentation (yet)
+type RetrieveFrozenFileType struct {
+	// Description : has no documentation (yet)
+	Description string `json:"description"`
+}
+
+// NewRetrieveFrozenFileType returns a new RetrieveFrozenFileType instance
+func NewRetrieveFrozenFileType(Description string) *RetrieveFrozenFileType {
+	s := new(RetrieveFrozenFileType)
 	s.Description = Description
 	return s
 }
