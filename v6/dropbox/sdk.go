@@ -42,7 +42,7 @@ const (
 	hostContent   = "content"
 	hostNotify    = "notify"
 	sdkVersion    = "6.4.0"
-	specVersion   = "ca33884"
+	specVersion   = "505b07f"
 )
 
 // Version returns the current SDK version and API Spec version
