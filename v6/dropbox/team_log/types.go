@@ -6199,6 +6199,15 @@ type EventDetails struct {
 	ProtectPolicyUpdatedDetails *ProtectPolicyUpdatedDetails `json:"protect_policy_updated_details,omitempty"`
 	// ProtectReportViewDetails : has no documentation (yet)
 	ProtectReportViewDetails *ProtectReportViewDetails `json:"protect_report_view_details,omitempty"`
+	// ProtectTrustedCollaboratorsListCreatedDetails : has no documentation
+	// (yet)
+	ProtectTrustedCollaboratorsListCreatedDetails *ProtectTrustedCollaboratorsListCreatedDetails `json:"protect_trusted_collaborators_list_created_details,omitempty"`
+	// ProtectTrustedCollaboratorsListDeletedDetails : has no documentation
+	// (yet)
+	ProtectTrustedCollaboratorsListDeletedDetails *ProtectTrustedCollaboratorsListDeletedDetails `json:"protect_trusted_collaborators_list_deleted_details,omitempty"`
+	// ProtectTrustedCollaboratorsListModifiedDetails : has no documentation
+	// (yet)
+	ProtectTrustedCollaboratorsListModifiedDetails *ProtectTrustedCollaboratorsListModifiedDetails `json:"protect_trusted_collaborators_list_modified_details,omitempty"`
 	// ClassificationCreateReportDetails : has no documentation (yet)
 	ClassificationCreateReportDetails *ClassificationCreateReportDetails `json:"classification_create_report_details,omitempty"`
 	// ClassificationCreateReportFailDetails : has no documentation (yet)
@@ -7228,6 +7237,9 @@ const (
 	EventDetailsProtectPolicyScheduledDetails                            = "protect_policy_scheduled_details"
 	EventDetailsProtectPolicyUpdatedDetails                              = "protect_policy_updated_details"
 	EventDetailsProtectReportViewDetails                                 = "protect_report_view_details"
+	EventDetailsProtectTrustedCollaboratorsListCreatedDetails            = "protect_trusted_collaborators_list_created_details"
+	EventDetailsProtectTrustedCollaboratorsListDeletedDetails            = "protect_trusted_collaborators_list_deleted_details"
+	EventDetailsProtectTrustedCollaboratorsListModifiedDetails           = "protect_trusted_collaborators_list_modified_details"
 	EventDetailsClassificationCreateReportDetails                        = "classification_create_report_details"
 	EventDetailsClassificationCreateReportFailDetails                    = "classification_create_report_fail_details"
 	EventDetailsEmmCreateExceptionsReportDetails                         = "emm_create_exceptions_report_details"
@@ -9069,6 +9081,21 @@ func (u *EventDetails) UnmarshalJSON(body []byte) error {
 
 	case "protect_report_view_details":
 		if err = json.Unmarshal(body, &u.ProtectReportViewDetails); err != nil {
+			return err
+		}
+
+	case "protect_trusted_collaborators_list_created_details":
+		if err = json.Unmarshal(body, &u.ProtectTrustedCollaboratorsListCreatedDetails); err != nil {
+			return err
+		}
+
+	case "protect_trusted_collaborators_list_deleted_details":
+		if err = json.Unmarshal(body, &u.ProtectTrustedCollaboratorsListDeletedDetails); err != nil {
+			return err
+		}
+
+	case "protect_trusted_collaborators_list_modified_details":
+		if err = json.Unmarshal(body, &u.ProtectTrustedCollaboratorsListModifiedDetails); err != nil {
 			return err
 		}
 
@@ -11537,6 +11564,15 @@ type EventType struct {
 	ProtectPolicyUpdated *ProtectPolicyUpdatedType `json:"protect_policy_updated,omitempty"`
 	// ProtectReportView : (protect) Viewed a Dropbox Protect report
 	ProtectReportView *ProtectReportViewType `json:"protect_report_view,omitempty"`
+	// ProtectTrustedCollaboratorsListCreated : (protect) Created a Dropbox
+	// Protect trusted collaborators list
+	ProtectTrustedCollaboratorsListCreated *ProtectTrustedCollaboratorsListCreatedType `json:"protect_trusted_collaborators_list_created,omitempty"`
+	// ProtectTrustedCollaboratorsListDeleted : (protect) Deleted a Dropbox
+	// Protect trusted collaborators list
+	ProtectTrustedCollaboratorsListDeleted *ProtectTrustedCollaboratorsListDeletedType `json:"protect_trusted_collaborators_list_deleted,omitempty"`
+	// ProtectTrustedCollaboratorsListModified : (protect) Modified a Dropbox
+	// Protect trusted collaborators list
+	ProtectTrustedCollaboratorsListModified *ProtectTrustedCollaboratorsListModifiedType `json:"protect_trusted_collaborators_list_modified,omitempty"`
 	// ClassificationCreateReport : (reports) Created Classification report
 	ClassificationCreateReport *ClassificationCreateReportType `json:"classification_create_report,omitempty"`
 	// ClassificationCreateReportFail : (reports) Couldn't create Classification
@@ -12776,6 +12812,9 @@ const (
 	EventTypeProtectPolicyScheduled                            = "protect_policy_scheduled"
 	EventTypeProtectPolicyUpdated                              = "protect_policy_updated"
 	EventTypeProtectReportView                                 = "protect_report_view"
+	EventTypeProtectTrustedCollaboratorsListCreated            = "protect_trusted_collaborators_list_created"
+	EventTypeProtectTrustedCollaboratorsListDeleted            = "protect_trusted_collaborators_list_deleted"
+	EventTypeProtectTrustedCollaboratorsListModified           = "protect_trusted_collaborators_list_modified"
 	EventTypeClassificationCreateReport                        = "classification_create_report"
 	EventTypeClassificationCreateReportFail                    = "classification_create_report_fail"
 	EventTypeEmmCreateExceptionsReport                         = "emm_create_exceptions_report"
@@ -14616,6 +14655,21 @@ func (u *EventType) UnmarshalJSON(body []byte) error {
 
 	case "protect_report_view":
 		if err = json.Unmarshal(body, &u.ProtectReportView); err != nil {
+			return err
+		}
+
+	case "protect_trusted_collaborators_list_created":
+		if err = json.Unmarshal(body, &u.ProtectTrustedCollaboratorsListCreated); err != nil {
+			return err
+		}
+
+	case "protect_trusted_collaborators_list_deleted":
+		if err = json.Unmarshal(body, &u.ProtectTrustedCollaboratorsListDeleted); err != nil {
+			return err
+		}
+
+	case "protect_trusted_collaborators_list_modified":
+		if err = json.Unmarshal(body, &u.ProtectTrustedCollaboratorsListModified); err != nil {
 			return err
 		}
 
@@ -16666,6 +16720,9 @@ const (
 	EventTypeArgProtectPolicyScheduled                            = "protect_policy_scheduled"
 	EventTypeArgProtectPolicyUpdated                              = "protect_policy_updated"
 	EventTypeArgProtectReportView                                 = "protect_report_view"
+	EventTypeArgProtectTrustedCollaboratorsListCreated            = "protect_trusted_collaborators_list_created"
+	EventTypeArgProtectTrustedCollaboratorsListDeleted            = "protect_trusted_collaborators_list_deleted"
+	EventTypeArgProtectTrustedCollaboratorsListModified           = "protect_trusted_collaborators_list_modified"
 	EventTypeArgClassificationCreateReport                        = "classification_create_report"
 	EventTypeArgClassificationCreateReportFail                    = "classification_create_report_fail"
 	EventTypeArgEmmCreateExceptionsReport                         = "emm_create_exceptions_report"
@@ -25755,6 +25812,128 @@ type ProtectReportViewType struct {
 // NewProtectReportViewType returns a new ProtectReportViewType instance
 func NewProtectReportViewType(Description string) *ProtectReportViewType {
 	s := new(ProtectReportViewType)
+	s.Description = Description
+	return s
+}
+
+// ProtectTrustedCollaboratorsListCreatedDetails : Created a Dropbox Protect
+// trusted collaborators list.
+type ProtectTrustedCollaboratorsListCreatedDetails struct {
+	// TrustedCollaboratorsListId : ID.
+	TrustedCollaboratorsListId string `json:"trusted_collaborators_list_id"`
+	// Name : Name.
+	Name string `json:"name"`
+	// DomainsAdded : Domains added to the trusted collaborators list.
+	DomainsAdded []string `json:"domains_added,omitempty"`
+	// EmailsAdded : Email addresses added to the trusted collaborators list.
+	EmailsAdded []string `json:"emails_added,omitempty"`
+	// AppsAdded : Apps added to the trusted collaborators list: dropbox,
+	// google_drive or microsoft.
+	AppsAdded []string `json:"apps_added,omitempty"`
+}
+
+// NewProtectTrustedCollaboratorsListCreatedDetails returns a new ProtectTrustedCollaboratorsListCreatedDetails instance
+func NewProtectTrustedCollaboratorsListCreatedDetails(TrustedCollaboratorsListId string, Name string) *ProtectTrustedCollaboratorsListCreatedDetails {
+	s := new(ProtectTrustedCollaboratorsListCreatedDetails)
+	s.TrustedCollaboratorsListId = TrustedCollaboratorsListId
+	s.Name = Name
+	return s
+}
+
+// ProtectTrustedCollaboratorsListCreatedType : has no documentation (yet)
+type ProtectTrustedCollaboratorsListCreatedType struct {
+	// Description : has no documentation (yet)
+	Description string `json:"description"`
+}
+
+// NewProtectTrustedCollaboratorsListCreatedType returns a new ProtectTrustedCollaboratorsListCreatedType instance
+func NewProtectTrustedCollaboratorsListCreatedType(Description string) *ProtectTrustedCollaboratorsListCreatedType {
+	s := new(ProtectTrustedCollaboratorsListCreatedType)
+	s.Description = Description
+	return s
+}
+
+// ProtectTrustedCollaboratorsListDeletedDetails : Deleted a Dropbox Protect
+// trusted collaborators list.
+type ProtectTrustedCollaboratorsListDeletedDetails struct {
+	// TrustedCollaboratorsListId : ID.
+	TrustedCollaboratorsListId string `json:"trusted_collaborators_list_id"`
+	// Name : Name.
+	Name string `json:"name"`
+	// DomainsRemoved : Domains removed from the trusted collaborators list.
+	DomainsRemoved []string `json:"domains_removed,omitempty"`
+	// EmailsRemoved : Email addresses removed from the trusted collaborators
+	// list.
+	EmailsRemoved []string `json:"emails_removed,omitempty"`
+	// AppsRemoved : Apps removed from the trusted collaborators list: dropbox,
+	// google_drive or microsoft.
+	AppsRemoved []string `json:"apps_removed,omitempty"`
+}
+
+// NewProtectTrustedCollaboratorsListDeletedDetails returns a new ProtectTrustedCollaboratorsListDeletedDetails instance
+func NewProtectTrustedCollaboratorsListDeletedDetails(TrustedCollaboratorsListId string, Name string) *ProtectTrustedCollaboratorsListDeletedDetails {
+	s := new(ProtectTrustedCollaboratorsListDeletedDetails)
+	s.TrustedCollaboratorsListId = TrustedCollaboratorsListId
+	s.Name = Name
+	return s
+}
+
+// ProtectTrustedCollaboratorsListDeletedType : has no documentation (yet)
+type ProtectTrustedCollaboratorsListDeletedType struct {
+	// Description : has no documentation (yet)
+	Description string `json:"description"`
+}
+
+// NewProtectTrustedCollaboratorsListDeletedType returns a new ProtectTrustedCollaboratorsListDeletedType instance
+func NewProtectTrustedCollaboratorsListDeletedType(Description string) *ProtectTrustedCollaboratorsListDeletedType {
+	s := new(ProtectTrustedCollaboratorsListDeletedType)
+	s.Description = Description
+	return s
+}
+
+// ProtectTrustedCollaboratorsListModifiedDetails : Modified a Dropbox Protect
+// trusted collaborators list.
+type ProtectTrustedCollaboratorsListModifiedDetails struct {
+	// TrustedCollaboratorsListId : ID.
+	TrustedCollaboratorsListId string `json:"trusted_collaborators_list_id"`
+	// Name : Name.
+	Name string `json:"name"`
+	// PreviousName : Previous name.
+	PreviousName string `json:"previous_name,omitempty"`
+	// DomainsAdded : Domains added to the trusted collaborators list.
+	DomainsAdded []string `json:"domains_added,omitempty"`
+	// EmailsAdded : Email addresses added to the trusted collaborators list.
+	EmailsAdded []string `json:"emails_added,omitempty"`
+	// AppsAdded : Apps added to the trusted collaborators list: dropbox,
+	// google_drive or microsoft.
+	AppsAdded []string `json:"apps_added,omitempty"`
+	// DomainsRemoved : Domains removed from the trusted collaborators list.
+	DomainsRemoved []string `json:"domains_removed,omitempty"`
+	// EmailsRemoved : Email addresses removed from the trusted collaborators
+	// list.
+	EmailsRemoved []string `json:"emails_removed,omitempty"`
+	// AppsRemoved : Apps removed from the trusted collaborators list: dropbox,
+	// google_drive or microsoft.
+	AppsRemoved []string `json:"apps_removed,omitempty"`
+}
+
+// NewProtectTrustedCollaboratorsListModifiedDetails returns a new ProtectTrustedCollaboratorsListModifiedDetails instance
+func NewProtectTrustedCollaboratorsListModifiedDetails(TrustedCollaboratorsListId string, Name string) *ProtectTrustedCollaboratorsListModifiedDetails {
+	s := new(ProtectTrustedCollaboratorsListModifiedDetails)
+	s.TrustedCollaboratorsListId = TrustedCollaboratorsListId
+	s.Name = Name
+	return s
+}
+
+// ProtectTrustedCollaboratorsListModifiedType : has no documentation (yet)
+type ProtectTrustedCollaboratorsListModifiedType struct {
+	// Description : has no documentation (yet)
+	Description string `json:"description"`
+}
+
+// NewProtectTrustedCollaboratorsListModifiedType returns a new ProtectTrustedCollaboratorsListModifiedType instance
+func NewProtectTrustedCollaboratorsListModifiedType(Description string) *ProtectTrustedCollaboratorsListModifiedType {
+	s := new(ProtectTrustedCollaboratorsListModifiedType)
 	s.Description = Description
 	return s
 }
