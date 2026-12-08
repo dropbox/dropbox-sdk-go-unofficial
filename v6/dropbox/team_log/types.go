@@ -6566,6 +6566,8 @@ type EventDetails struct {
 	SsoRemoveLoginUrlDetails *SsoRemoveLoginUrlDetails `json:"sso_remove_login_url_details,omitempty"`
 	// SsoRemoveLogoutUrlDetails : has no documentation (yet)
 	SsoRemoveLogoutUrlDetails *SsoRemoveLogoutUrlDetails `json:"sso_remove_logout_url_details,omitempty"`
+	// FreezeTeamFolderDetails : has no documentation (yet)
+	FreezeTeamFolderDetails *FreezeTeamFolderDetails `json:"freeze_team_folder_details,omitempty"`
 	// RetrieveFrozenFileDetails : has no documentation (yet)
 	RetrieveFrozenFileDetails *RetrieveFrozenFileDetails `json:"retrieve_frozen_file_details,omitempty"`
 	// TeamFolderChangeStatusDetails : has no documentation (yet)
@@ -7416,6 +7418,7 @@ const (
 	EventDetailsSsoRemoveCertDetails                                     = "sso_remove_cert_details"
 	EventDetailsSsoRemoveLoginUrlDetails                                 = "sso_remove_login_url_details"
 	EventDetailsSsoRemoveLogoutUrlDetails                                = "sso_remove_logout_url_details"
+	EventDetailsFreezeTeamFolderDetails                                  = "freeze_team_folder_details"
 	EventDetailsRetrieveFrozenFileDetails                                = "retrieve_frozen_file_details"
 	EventDetailsTeamFolderChangeStatusDetails                            = "team_folder_change_status_details"
 	EventDetailsTeamFolderCreateDetails                                  = "team_folder_create_details"
@@ -9979,6 +9982,11 @@ func (u *EventDetails) UnmarshalJSON(body []byte) error {
 			return err
 		}
 
+	case "freeze_team_folder_details":
+		if err = json.Unmarshal(body, &u.FreezeTeamFolderDetails); err != nil {
+			return err
+		}
+
 	case "retrieve_frozen_file_details":
 		if err = json.Unmarshal(body, &u.RetrieveFrozenFileDetails); err != nil {
 			return err
@@ -12008,6 +12016,8 @@ type EventType struct {
 	SsoRemoveLoginUrl *SsoRemoveLoginUrlType `json:"sso_remove_login_url,omitempty"`
 	// SsoRemoveLogoutUrl : (sso) Removed sign-out URL for SSO
 	SsoRemoveLogoutUrl *SsoRemoveLogoutUrlType `json:"sso_remove_logout_url,omitempty"`
+	// FreezeTeamFolder : (team_folders) Froze team folder
+	FreezeTeamFolder *FreezeTeamFolderType `json:"freeze_team_folder,omitempty"`
 	// RetrieveFrozenFile : (team_folders) Retrieved file from frozen folder
 	RetrieveFrozenFile *RetrieveFrozenFileType `json:"retrieve_frozen_file,omitempty"`
 	// TeamFolderChangeStatus : (team_folders) Changed archival status of team
@@ -12991,6 +13001,7 @@ const (
 	EventTypeSsoRemoveCert                                     = "sso_remove_cert"
 	EventTypeSsoRemoveLoginUrl                                 = "sso_remove_login_url"
 	EventTypeSsoRemoveLogoutUrl                                = "sso_remove_logout_url"
+	EventTypeFreezeTeamFolder                                  = "freeze_team_folder"
 	EventTypeRetrieveFrozenFile                                = "retrieve_frozen_file"
 	EventTypeTeamFolderChangeStatus                            = "team_folder_change_status"
 	EventTypeTeamFolderCreate                                  = "team_folder_create"
@@ -15553,6 +15564,11 @@ func (u *EventType) UnmarshalJSON(body []byte) error {
 			return err
 		}
 
+	case "freeze_team_folder":
+		if err = json.Unmarshal(body, &u.FreezeTeamFolder); err != nil {
+			return err
+		}
+
 	case "retrieve_frozen_file":
 		if err = json.Unmarshal(body, &u.RetrieveFrozenFile); err != nil {
 			return err
@@ -16899,6 +16915,7 @@ const (
 	EventTypeArgSsoRemoveCert                                     = "sso_remove_cert"
 	EventTypeArgSsoRemoveLoginUrl                                 = "sso_remove_login_url"
 	EventTypeArgSsoRemoveLogoutUrl                                = "sso_remove_logout_url"
+	EventTypeArgFreezeTeamFolder                                  = "freeze_team_folder"
 	EventTypeArgRetrieveFrozenFile                                = "retrieve_frozen_file"
 	EventTypeArgTeamFolderChangeStatus                            = "team_folder_change_status"
 	EventTypeArgTeamFolderCreate                                  = "team_folder_create"
@@ -18934,6 +18951,29 @@ type FolderOverviewItemUnpinnedType struct {
 // NewFolderOverviewItemUnpinnedType returns a new FolderOverviewItemUnpinnedType instance
 func NewFolderOverviewItemUnpinnedType(Description string) *FolderOverviewItemUnpinnedType {
 	s := new(FolderOverviewItemUnpinnedType)
+	s.Description = Description
+	return s
+}
+
+// FreezeTeamFolderDetails : Froze team folder.
+type FreezeTeamFolderDetails struct {
+}
+
+// NewFreezeTeamFolderDetails returns a new FreezeTeamFolderDetails instance
+func NewFreezeTeamFolderDetails() *FreezeTeamFolderDetails {
+	s := new(FreezeTeamFolderDetails)
+	return s
+}
+
+// FreezeTeamFolderType : has no documentation (yet)
+type FreezeTeamFolderType struct {
+	// Description : has no documentation (yet)
+	Description string `json:"description"`
+}
+
+// NewFreezeTeamFolderType returns a new FreezeTeamFolderType instance
+func NewFreezeTeamFolderType(Description string) *FreezeTeamFolderType {
+	s := new(FreezeTeamFolderType)
 	s.Description = Description
 	return s
 }
