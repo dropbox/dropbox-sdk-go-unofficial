@@ -526,12 +526,21 @@ type ExtractArgs struct {
 	FileIdOrUrl *FileIdOrUrl `json:"file_id_or_url,omitempty"`
 	// ExtractType : What to extract, and that extraction's options. Required.
 	ExtractType *ExtractType `json:"extract_type"`
+	// UrlFileType : The file type of an external `url` source, as a file
+	// extension without the dot, such as "pdf" or "mp3". An external URL is
+	// otherwise typed by the extension at the end of its path, so set this when
+	// the path has none, as with an object key like "raw/0001". When set, it is
+	// used instead of the path's extension, and it must be a type the requested
+	// `extract_type` supports. Dropbox files and shared links are typed by
+	// their file name, so it is not used for them.
+	UrlFileType string `json:"url_file_type"`
 }
 
 // NewExtractArgs returns a new ExtractArgs instance
 func NewExtractArgs(ExtractType *ExtractType) *ExtractArgs {
 	s := new(ExtractArgs)
 	s.ExtractType = ExtractType
+	s.UrlFileType = ""
 	return s
 }
 
@@ -750,6 +759,8 @@ type FileIdOrUrl struct {
 	// rejected as well. - Other URLs are fetched by Dropbox's servers, so they
 	// must be reachable from the public internet -- not only from the calling
 	// application's network -- and must point at a supported file extension.
+	// `extract_async` also takes the file type separately, for a URL whose path
+	// has no extension.
 	Url string `json:"url,omitempty"`
 	// Path : An absolute Dropbox path, e.g. "/folder/example.pdf".
 	Path string `json:"path,omitempty"`
@@ -779,7 +790,8 @@ func (u *FileIdOrUrl) UnmarshalJSON(body []byte) error {
 		// downloads disabled are rejected as well. - Other URLs are fetched by
 		// Dropbox's servers, so they must be reachable from the public internet
 		// -- not only from the calling application's network -- and must point
-		// at a supported file extension.
+		// at a supported file extension. `extract_async` also takes the file
+		// type separately, for a URL whose path has no extension.
 		Url string `json:"url,omitempty"`
 		// Path : An absolute Dropbox path, e.g. "/folder/example.pdf".
 		Path string `json:"path,omitempty"`
