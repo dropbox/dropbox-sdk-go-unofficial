@@ -6589,6 +6589,8 @@ type EventDetails struct {
 	TeamFolderSpaceLimitsChangeNotificationTargetDetails *TeamFolderSpaceLimitsChangeNotificationTargetDetails `json:"team_folder_space_limits_change_notification_target_details,omitempty"`
 	// TeamSelectiveSyncSettingsChangedDetails : has no documentation (yet)
 	TeamSelectiveSyncSettingsChangedDetails *TeamSelectiveSyncSettingsChangedDetails `json:"team_selective_sync_settings_changed_details,omitempty"`
+	// ThawTeamFolderDetails : has no documentation (yet)
+	ThawTeamFolderDetails *ThawTeamFolderDetails `json:"thaw_team_folder_details,omitempty"`
 	// AccountCaptureChangePolicyDetails : has no documentation (yet)
 	AccountCaptureChangePolicyDetails *AccountCaptureChangePolicyDetails `json:"account_capture_change_policy_details,omitempty"`
 	// AdminEmailRemindersChangedDetails : has no documentation (yet)
@@ -7429,6 +7431,7 @@ const (
 	EventDetailsTeamFolderSpaceLimitsChangeLimitDetails                  = "team_folder_space_limits_change_limit_details"
 	EventDetailsTeamFolderSpaceLimitsChangeNotificationTargetDetails     = "team_folder_space_limits_change_notification_target_details"
 	EventDetailsTeamSelectiveSyncSettingsChangedDetails                  = "team_selective_sync_settings_changed_details"
+	EventDetailsThawTeamFolderDetails                                    = "thaw_team_folder_details"
 	EventDetailsAccountCaptureChangePolicyDetails                        = "account_capture_change_policy_details"
 	EventDetailsAdminEmailRemindersChangedDetails                        = "admin_email_reminders_changed_details"
 	EventDetailsAiThirdPartySharingDropboxBasePolicyChangedDetails       = "ai_third_party_sharing_dropbox_base_policy_changed_details"
@@ -10037,6 +10040,11 @@ func (u *EventDetails) UnmarshalJSON(body []byte) error {
 			return err
 		}
 
+	case "thaw_team_folder_details":
+		if err = json.Unmarshal(body, &u.ThawTeamFolderDetails); err != nil {
+			return err
+		}
+
 	case "account_capture_change_policy_details":
 		if err = json.Unmarshal(body, &u.AccountCaptureChangePolicyDetails); err != nil {
 			return err
@@ -12044,6 +12052,8 @@ type EventType struct {
 	TeamFolderSpaceLimitsChangeNotificationTarget *TeamFolderSpaceLimitsChangeNotificationTargetType `json:"team_folder_space_limits_change_notification_target,omitempty"`
 	// TeamSelectiveSyncSettingsChanged : (team_folders) Changed sync default
 	TeamSelectiveSyncSettingsChanged *TeamSelectiveSyncSettingsChangedType `json:"team_selective_sync_settings_changed,omitempty"`
+	// ThawTeamFolder : (team_folders) Thawed team folder
+	ThawTeamFolder *ThawTeamFolderType `json:"thaw_team_folder,omitempty"`
 	// AccountCaptureChangePolicy : (team_policies) Changed account capture
 	// setting on team domain
 	AccountCaptureChangePolicy *AccountCaptureChangePolicyType `json:"account_capture_change_policy,omitempty"`
@@ -13012,6 +13022,7 @@ const (
 	EventTypeTeamFolderSpaceLimitsChangeLimit                  = "team_folder_space_limits_change_limit"
 	EventTypeTeamFolderSpaceLimitsChangeNotificationTarget     = "team_folder_space_limits_change_notification_target"
 	EventTypeTeamSelectiveSyncSettingsChanged                  = "team_selective_sync_settings_changed"
+	EventTypeThawTeamFolder                                    = "thaw_team_folder"
 	EventTypeAccountCaptureChangePolicy                        = "account_capture_change_policy"
 	EventTypeAdminEmailRemindersChanged                        = "admin_email_reminders_changed"
 	EventTypeAiThirdPartySharingDropboxBasePolicyChanged       = "ai_third_party_sharing_dropbox_base_policy_changed"
@@ -15619,6 +15630,11 @@ func (u *EventType) UnmarshalJSON(body []byte) error {
 			return err
 		}
 
+	case "thaw_team_folder":
+		if err = json.Unmarshal(body, &u.ThawTeamFolder); err != nil {
+			return err
+		}
+
 	case "account_capture_change_policy":
 		if err = json.Unmarshal(body, &u.AccountCaptureChangePolicy); err != nil {
 			return err
@@ -16926,6 +16942,7 @@ const (
 	EventTypeArgTeamFolderSpaceLimitsChangeLimit                  = "team_folder_space_limits_change_limit"
 	EventTypeArgTeamFolderSpaceLimitsChangeNotificationTarget     = "team_folder_space_limits_change_notification_target"
 	EventTypeArgTeamSelectiveSyncSettingsChanged                  = "team_selective_sync_settings_changed"
+	EventTypeArgThawTeamFolder                                    = "thaw_team_folder"
 	EventTypeArgAccountCaptureChangePolicy                        = "account_capture_change_policy"
 	EventTypeArgAdminEmailRemindersChanged                        = "admin_email_reminders_changed"
 	EventTypeArgAiThirdPartySharingDropboxBasePolicyChanged       = "ai_third_party_sharing_dropbox_base_policy_changed"
@@ -33754,6 +33771,29 @@ type TfaResetType struct {
 // NewTfaResetType returns a new TfaResetType instance
 func NewTfaResetType(Description string) *TfaResetType {
 	s := new(TfaResetType)
+	s.Description = Description
+	return s
+}
+
+// ThawTeamFolderDetails : Thawed team folder.
+type ThawTeamFolderDetails struct {
+}
+
+// NewThawTeamFolderDetails returns a new ThawTeamFolderDetails instance
+func NewThawTeamFolderDetails() *ThawTeamFolderDetails {
+	s := new(ThawTeamFolderDetails)
+	return s
+}
+
+// ThawTeamFolderType : has no documentation (yet)
+type ThawTeamFolderType struct {
+	// Description : has no documentation (yet)
+	Description string `json:"description"`
+}
+
+// NewThawTeamFolderType returns a new ThawTeamFolderType instance
+func NewThawTeamFolderType(Description string) *ThawTeamFolderType {
+	s := new(ThawTeamFolderType)
 	s.Description = Description
 	return s
 }
