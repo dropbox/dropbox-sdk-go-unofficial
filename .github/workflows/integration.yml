@@ -35,7 +35,7 @@ jobs:
           aws-region: us-west-2
 
       - name: Get integration credentials from AWS Secrets Manager
-        uses: aws-actions/aws-secretsmanager-get-secrets@v3
+        uses: aws-actions/aws-secretsmanager-get-secrets@v4
         with:
           # Shared secret holding the scoped user/team credentials, reused
           # across the API SDK repos.
